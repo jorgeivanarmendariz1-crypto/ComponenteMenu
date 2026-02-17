@@ -1,0 +1,48 @@
+﻿@page "/trabajo"
+
+<h3>Trabajo</h3>
+
+@* Creacion de label *@
+<div class="mb-3">
+    <label class="form-label">Dime tu nombre:</label>
+    @* Creacion de textbox *@
+    <input class="form-control" @bind="nombre" />
+</div>
+
+@* Creacion de imagen *@
+<div class="mb-3">
+    <img src="images/foto.png" class="img-fluid" width="200" />
+</div>
+
+@* Creacion de la tabla *@
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>Ejemplo</td>
+        </tr>
+    </tbody>
+</table>
+
+@* Creacion de boton *@
+<button class="btn btn-primary" @onclick="Mostrar">
+    Mostrar
+</button>
+
+<p>@mensaje</p>
+
+@code {
+    string nombre = "";
+    string mensaje = "";
+
+    void Mostrar()
+    {
+        mensaje = "Hola " + nombre;
+    }
+}
